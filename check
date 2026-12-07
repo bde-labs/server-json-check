@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -p "test_*.py" -v
+python3 -B -m server_json_check --login github:example-user --npm samples/clean_package.json --pypi-readme samples/clean_pypi_readme.txt --oci-labels samples/clean_oci_labels.json samples/clean_server.json
+status=0
+python3 -B -m server_json_check samples/bad_server.json >/dev/null || status=$?
+[ "$status" -eq 1 ]
+python3 -B -m server_json_check samples/clean_server.json --json | python3 -B -c 'import json,sys; assert json.load(sys.stdin)["ok"]'
+status=0
+python3 -B -m server_json_check samples/malformed.json >/dev/null 2>/dev/null || status=$?
+[ "$status" -eq 2 ]
+[ -z "$(find . -type d -name __pycache__ -print -quit)" ]

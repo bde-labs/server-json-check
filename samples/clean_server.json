@@ -1,0 +1,1 @@
+{"name":"io.github.example-user/srv","description":"Synthetic server","version":"1.2.3","packages":[{"registryType":"npm","identifier":"example-package","version":"1.2.3","transport":{"type":"stdio"}}]}
